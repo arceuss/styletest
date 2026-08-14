@@ -1,0 +1,654 @@
+#include <windows.h>
+#include <commctrl.h>
+#include "resource.h"
+
+1 24 "app.manifest"
+
+/* ------------------------------------------------------------------ menus */
+
+IDR_MENU_MAIN MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Open...\tCtrl+O",            IDM_FILE_OPEN
+        MENUITEM "&Save As...",                 IDM_FILE_SAVE
+        MENUITEM SEPARATOR
+        POPUP "&Recent files"
+        BEGIN
+            MENUITEM "&1  aero.msstyles",       IDM_FILE_RECENT_1
+            MENUITEM "&2  luna.msstyles",       IDM_FILE_RECENT_2
+            MENUITEM "&3  royale.msstyles",     IDM_FILE_RECENT_3
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit\tAlt+F4",               IDM_FILE_EXIT
+    END
+    POPUP "&Edit"
+    BEGIN
+        MENUITEM "&Undo\tCtrl+Z",               IDM_EDIT_UNDO, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tCtrl+X",                IDM_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C",               IDM_EDIT_COPY
+        MENUITEM "&Paste\tCtrl+V",              IDM_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "Select &All\tCtrl+A",         IDM_EDIT_SELALL
+    END
+    POPUP "&View"
+    BEGIN
+        MENUITEM "&Themed controls",            IDM_VIEW_THEMED, CHECKED
+        MENUITEM "&Classic controls",           IDM_VIEW_CLASSIC
+        MENUITEM SEPARATOR
+        MENUITEM "&Explorer theme for lists",   IDM_VIEW_EXPLORER
+        MENUITEM "&Status bar",                 IDM_VIEW_STATUSBAR, CHECKED
+    END
+    POPUP "&Test"
+    BEGIN
+        MENUITEM "&Disable all controls",       IDM_TEST_DISABLEALL
+        MENUITEM SEPARATOR
+        MENUITEM "&Animate progress bars",      IDM_TEST_ANIMATE
+        MENUITEM SEPARATOR
+        MENUITEM "&Broadcast WM_THEMECHANGED",  IDM_TEST_THEMECHANGED
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&Theme information...",       IDM_HELP_THEMEINFO
+        MENUITEM SEPARATOR
+        MENUITEM "&About...",                   IDM_HELP_ABOUT
+    END
+END
+
+IDR_MENU_CONTEXT MENU
+BEGIN
+    POPUP "context"
+    BEGIN
+        MENUITEM "Cu&t",                        IDM_EDIT_CUT
+        MENUITEM "&Copy",                       IDM_EDIT_COPY
+        MENUITEM "&Paste",                      IDM_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "C&hecked item",               IDM_CTX_CHECKED, CHECKED
+        MENUITEM "&Disabled item",              IDM_CTX_DISABLED, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "&Radio option A",             IDM_CTX_RADIO_1
+        MENUITEM "Radio option &B",             IDM_CTX_RADIO_2
+        MENUITEM SEPARATOR
+        POPUP "&Submenu"
+        BEGIN
+            MENUITEM "Nested &one",             IDM_CTX_SUB_1
+            MENUITEM "Nested &two",             IDM_CTX_SUB_2
+        END
+    END
+END
+
+/* ----------------------------------------------------------- main window */
+
+IDD_MAIN DIALOGEX 0, 0, 548, 344
+STYLE DS_SETFONT | DS_3DLOOK | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU |
+      WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_THICKFRAME | WS_CLIPCHILDREN
+EXSTYLE WS_EX_APPWINDOW | WS_EX_CONTROLPARENT
+CAPTION "Win32 Control Gallery - visual style test"
+MENU IDR_MENU_MAIN
+FONT 8, "MS Shell Dlg", 400, 0, 1
+BEGIN
+    CONTROL "", IDC_TAB, "SysTabControl32",
+            TCS_TABS | TCS_FOCUSONBUTTONDOWN | WS_CHILD | WS_VISIBLE |
+            WS_CLIPSIBLINGS | WS_TABSTOP, 4, 4, 540, 318
+END
+
+/* ------------------------------------------------------------- page 1 */
+
+IDD_PAGE_BUTTONS DIALOGEX 0, 0, 528, 300
+STYLE DS_SETFONT | DS_3DLOOK | DS_CONTROL | WS_CHILD | WS_CLIPSIBLINGS
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 8, "MS Shell Dlg", 400, 0, 1
+BEGIN
+    GROUPBOX        "Push buttons", IDC_STATIC, 7, 7, 168, 120
+    PUSHBUTTON      "Normal", IDC_B_NORMAL, 14, 20, 70, 14
+    DEFPUSHBUTTON   "Default", IDC_B_DEFAULT, 90, 20, 78, 14
+    CONTROL         "Disabled", IDC_B_DISABLED, "Button",
+                    BS_PUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_DISABLED | WS_TABSTOP,
+                    14, 38, 70, 14
+    CONTROL         "BS_FLAT", IDC_B_FLAT, "Button",
+                    BS_PUSHBUTTON | BS_FLAT | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    90, 38, 78, 14
+    CONTROL         "Multi-line\r\nbutton text", IDC_B_MULTILINE, "Button",
+                    BS_PUSHBUTTON | BS_MULTILINE | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    14, 56, 70, 24
+    CONTROL         "Left / top\r\naligned", IDC_B_LEFTTOP, "Button",
+                    BS_PUSHBUTTON | BS_MULTILINE | BS_LEFT | BS_TOP |
+                    WS_CHILD | WS_VISIBLE | WS_TABSTOP, 90, 56, 78, 24
+    CONTROL         "", IDC_B_ICON, "Button",
+                    BS_PUSHBUTTON | BS_ICON | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    14, 84, 32, 26
+    CONTROL         "", IDC_B_BITMAP, "Button",
+                    BS_PUSHBUTTON | BS_BITMAP | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    50, 84, 32, 26
+    PUSHBUTTON      "Wide button", IDC_B_WIDE, 90, 84, 78, 14
+    PUSHBUTTON      "Tiny", IDC_B_SMALL, 90, 102, 40, 10
+
+    GROUPBOX        "Check boxes", IDC_STATIC, 7, 131, 168, 124
+    CONTROL         "Unchecked", IDC_B_CHK_OFF, "Button",
+                    BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_TABSTOP | WS_GROUP,
+                    14, 144, 152, 10
+    CONTROL         "Checked", IDC_B_CHK_ON, "Button",
+                    BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    14, 158, 152, 10
+    CONTROL         "Indeterminate (3-state)", IDC_B_CHK_TRI, "Button",
+                    BS_AUTO3STATE | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    14, 172, 152, 10
+    CONTROL         "Disabled, unchecked", IDC_B_CHK_DIS_OFF, "Button",
+                    BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_DISABLED | WS_TABSTOP,
+                    14, 186, 152, 10
+    CONTROL         "Disabled, checked", IDC_B_CHK_DIS_ON, "Button",
+                    BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_DISABLED | WS_TABSTOP,
+                    14, 200, 152, 10
+    CONTROL         "Push-like off", IDC_B_CHK_PUSH_OFF, "Button",
+                    BS_AUTOCHECKBOX | BS_PUSHLIKE | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    14, 214, 74, 14
+    CONTROL         "Push-like on", IDC_B_CHK_PUSH_ON, "Button",
+                    BS_AUTOCHECKBOX | BS_PUSHLIKE | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    92, 214, 74, 14
+    CONTROL         "BS_LEFTTEXT box on the right", IDC_B_CHK_LEFTTEXT, "Button",
+                    BS_AUTOCHECKBOX | BS_LEFTTEXT | BS_RIGHT | WS_CHILD | WS_VISIBLE |
+                    WS_TABSTOP, 14, 234, 152, 10
+
+    GROUPBOX        "Radio buttons", IDC_STATIC, 181, 7, 168, 86
+    CONTROL         "Option one", IDC_B_RAD_ONE, "Button",
+                    BS_AUTORADIOBUTTON | WS_CHILD | WS_VISIBLE | WS_GROUP | WS_TABSTOP,
+                    188, 20, 152, 10
+    CONTROL         "Option two", IDC_B_RAD_TWO, "Button",
+                    BS_AUTORADIOBUTTON | WS_CHILD | WS_VISIBLE,
+                    188, 34, 152, 10
+    CONTROL         "Option three (disabled)", IDC_B_RAD_DIS, "Button",
+                    BS_AUTORADIOBUTTON | WS_CHILD | WS_VISIBLE | WS_DISABLED,
+                    188, 48, 152, 10
+    CONTROL         "Push-like A", IDC_B_RAD_PUSH_A, "Button",
+                    BS_AUTORADIOBUTTON | BS_PUSHLIKE | WS_CHILD | WS_VISIBLE |
+                    WS_GROUP | WS_TABSTOP, 188, 62, 74, 14
+    CONTROL         "Push-like B", IDC_B_RAD_PUSH_B, "Button",
+                    BS_AUTORADIOBUTTON | BS_PUSHLIKE | WS_CHILD | WS_VISIBLE,
+                    266, 62, 74, 14
+
+    GROUPBOX        "Windows Vista and later", IDC_STATIC, 181, 97, 168, 158
+    LTEXT           "Split buttons and command links are created at run time; Windows XP does not implement them.", IDC_B_VISTA_NOTE,
+                    188, 110, 152, 18
+
+    GROUPBOX        "Group box with children", IDC_STATIC, 355, 7, 166, 56
+    LTEXT           "Group boxes get a themed frame and caption.", IDC_STATIC,
+                    362, 20, 152, 16
+    CONTROL         "Nested check box", IDC_B_GROUP_CHK, "Button",
+                    BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    362, 40, 152, 10
+
+    CONTROL         "Disabled group box", IDC_STATIC, "Button",
+                    BS_GROUPBOX | WS_CHILD | WS_VISIBLE | WS_DISABLED,
+                    355, 67, 166, 44
+    LTEXT           "Disabled static text inside a disabled group box.", IDC_STATIC,
+                    362, 82, 152, 20, SS_LEFT | WS_DISABLED
+
+    GROUPBOX        "Static frames and rectangles", IDC_STATIC, 355, 115, 166, 140
+    CONTROL         "", IDC_STATIC, "Static", SS_ETCHEDHORZ | WS_CHILD | WS_VISIBLE,
+                    362, 128, 152, 1
+    CONTROL         "", IDC_STATIC, "Static", SS_ETCHEDFRAME | WS_CHILD | WS_VISIBLE,
+                    362, 134, 74, 30
+    CONTROL         "", IDC_STATIC, "Static", SS_ETCHEDVERT | WS_CHILD | WS_VISIBLE,
+                    446, 134, 1, 30
+    CONTROL         "", IDC_STATIC, "Static", SS_BLACKFRAME | WS_CHILD | WS_VISIBLE,
+                    362, 170, 46, 22
+    CONTROL         "", IDC_STATIC, "Static", SS_GRAYFRAME | WS_CHILD | WS_VISIBLE,
+                    414, 170, 46, 22
+    CONTROL         "", IDC_STATIC, "Static", SS_WHITEFRAME | WS_CHILD | WS_VISIBLE,
+                    466, 170, 46, 22
+    CONTROL         "", IDC_STATIC, "Static", SS_BLACKRECT | WS_CHILD | WS_VISIBLE,
+                    362, 198, 46, 16
+    CONTROL         "", IDC_STATIC, "Static", SS_GRAYRECT | WS_CHILD | WS_VISIBLE,
+                    414, 198, 46, 16
+    CONTROL         "", IDC_STATIC, "Static", SS_WHITERECT | WS_CHILD | WS_VISIBLE,
+                    466, 198, 46, 16
+    LTEXT           "WS_EX_CLIENTEDGE text", IDC_STATIC, 362, 220, 152, 12,
+                    SS_LEFT | SS_CENTERIMAGE, WS_EX_CLIENTEDGE
+    LTEXT           "SS_SUNKEN text", IDC_STATIC, 362, 236, 152, 12,
+                    SS_LEFT | SS_SUNKEN | SS_CENTERIMAGE
+
+    GROUPBOX        "Enabled state", IDC_STATIC, 7, 259, 514, 34
+    PUSHBUTTON      "Disable all", IDC_B_DISABLE_ALL, 14, 272, 60, 14
+    PUSHBUTTON      "Restore", IDC_B_RESTORE_ALL, 78, 272, 60, 14
+    LTEXT           "Applies to every page. Controls that start out disabled stay disabled when the state is restored.", IDC_STATIC,
+                    146, 275, 368, 16
+END
+
+/* ------------------------------------------------------------- page 2 */
+
+IDD_PAGE_TEXT DIALOGEX 0, 0, 528, 300
+STYLE DS_SETFONT | DS_3DLOOK | DS_CONTROL | WS_CHILD | WS_CLIPSIBLINGS
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 8, "MS Shell Dlg", 400, 0, 1
+BEGIN
+    GROUPBOX        "Static text", IDC_STATIC, 7, 7, 250, 112
+    LTEXT           "SS_LEFT aligned", IDC_STATIC, 14, 20, 100, 10
+    CTEXT           "SS_CENTER", IDC_STATIC, 122, 20, 122, 10
+    RTEXT           "SS_RIGHT aligned", IDC_STATIC, 14, 34, 100, 10
+    LTEXT           "SS_NOTIFY (click me)", IDC_T_NOTIFY, 122, 34, 122, 10,
+                    SS_LEFT | SS_NOTIFY
+    LTEXT           "Disabled static text", IDC_STATIC, 14, 48, 100, 10,
+                    SS_LEFT | WS_DISABLED
+    LTEXT           "C:\\Windows\\Resources\\Themes\\aero\\aero.msstyles",
+                    IDC_STATIC, 122, 48, 122, 10, SS_PATHELLIPSIS
+    CONTROL         "", IDC_T_ICON, "Static",
+                    SS_ICON | SS_CENTERIMAGE | WS_CHILD | WS_VISIBLE, 14, 62, 20, 28
+    CONTROL         "", IDC_T_BITMAP, "Static",
+                    SS_BITMAP | WS_CHILD | WS_VISIBLE, 38, 62, 40, 28
+    LTEXT           "SS_ICON and SS_BITMAP statics, from stock system images.",
+                    IDC_STATIC, 86, 64, 158, 22
+    LTEXT           "SS_CENTERIMAGE with WS_BORDER", IDC_STATIC, 14, 96, 230, 14,
+                    SS_LEFT | SS_CENTERIMAGE | WS_BORDER
+
+    GROUPBOX        "Edit controls", IDC_STATIC, 7, 123, 250, 170
+    RTEXT           "Single line:", IDC_STATIC, 14, 139, 60, 8
+    EDITTEXT        IDC_T_EDIT_SINGLE, 80, 136, 164, 14, ES_AUTOHSCROLL
+    RTEXT           "Read only:", IDC_STATIC, 14, 156, 60, 8
+    EDITTEXT        IDC_T_EDIT_RO, 80, 153, 164, 14, ES_AUTOHSCROLL | ES_READONLY
+    RTEXT           "Disabled:", IDC_STATIC, 14, 173, 60, 8
+    EDITTEXT        IDC_T_EDIT_DIS, 80, 170, 164, 14, ES_AUTOHSCROLL | WS_DISABLED
+    RTEXT           "Password:", IDC_STATIC, 14, 190, 60, 8
+    EDITTEXT        IDC_T_EDIT_PWD, 80, 187, 164, 14, ES_AUTOHSCROLL | ES_PASSWORD
+    RTEXT           "Number + spin:", IDC_STATIC, 14, 207, 60, 8
+    EDITTEXT        IDC_T_EDIT_NUM, 80, 204, 152, 14, ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "", IDC_T_SPIN_NUM, "msctls_updown32",
+                    UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS |
+                    UDS_NOTHOUSANDS | WS_CHILD | WS_VISIBLE, 232, 204, 12, 14
+    RTEXT           "Cue banner:", IDC_STATIC, 14, 224, 60, 8
+    EDITTEXT        IDC_T_EDIT_CUE, 80, 221, 164, 14, ES_AUTOHSCROLL
+    RTEXT           "Centered:", IDC_STATIC, 14, 241, 60, 8
+    EDITTEXT        IDC_T_EDIT_CENTER, 80, 238, 164, 14, ES_CENTER | ES_AUTOHSCROLL
+    EDITTEXT        IDC_T_EDIT_MULTI, 14, 256, 184, 32,
+                    ES_MULTILINE | ES_WANTRETURN | ES_AUTOVSCROLL |
+                    WS_VSCROLL | WS_HSCROLL
+    PUSHBUTTON      "Balloon", IDC_T_BALLOON, 202, 256, 42, 14
+
+    GROUPBOX        "Combo boxes", IDC_STATIC, 263, 7, 258, 132
+    RTEXT           "CBS_DROPDOWN:", IDC_STATIC, 270, 22, 80, 8
+    COMBOBOX        IDC_T_CBO_DROPDOWN, 354, 20, 160, 100,
+                    CBS_DROPDOWN | CBS_AUTOHSCROLL | WS_VSCROLL | WS_TABSTOP
+    RTEXT           "CBS_DROPDOWNLIST:", IDC_STATIC, 270, 40, 80, 8
+    COMBOBOX        IDC_T_CBO_LIST, 354, 38, 160, 100,
+                    CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    RTEXT           "Disabled:", IDC_STATIC, 270, 58, 80, 8
+    COMBOBOX        IDC_T_CBO_DIS, 354, 56, 160, 100,
+                    CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP | WS_DISABLED
+    RTEXT           "ComboBoxEx32:", IDC_STATIC, 270, 76, 80, 8
+    CONTROL         "", IDC_T_CBOEX, "ComboBoxEx32",
+                    CBS_DROPDOWNLIST | WS_CHILD | WS_VISIBLE | WS_VSCROLL | WS_TABSTOP,
+                    354, 74, 160, 100
+    RTEXT           "CBS_SIMPLE:", IDC_STATIC, 270, 94, 80, 8
+    COMBOBOX        IDC_T_CBO_SIMPLE, 354, 92, 160, 40,
+                    CBS_SIMPLE | CBS_AUTOHSCROLL | WS_VSCROLL | WS_TABSTOP
+
+    GROUPBOX        "Specialised inputs", IDC_STATIC, 263, 143, 258, 82
+    RTEXT           "IP address:", IDC_STATIC, 270, 160, 56, 8
+    CONTROL         "", IDC_T_IPADDR, "SysIPAddress32",
+                    WS_CHILD | WS_VISIBLE | WS_TABSTOP, 330, 158, 120, 14
+    RTEXT           "Hot key:", IDC_STATIC, 270, 178, 56, 8
+    CONTROL         "", IDC_T_HOTKEY, "msctls_hotkey32",
+                    WS_CHILD | WS_VISIBLE | WS_BORDER | WS_TABSTOP, 330, 176, 120, 14
+    RTEXT           "SysLink:", IDC_STATIC, 270, 196, 56, 8
+    CONTROL         "Themes live in <a id=""themes"">%WINDIR%\\Resources\\Themes</a> - <a id=""about"">about this program</a>.", IDC_T_LINK, "SysLink",
+                    WS_CHILD | WS_VISIBLE | WS_TABSTOP, 330, 194, 184, 26
+
+    GROUPBOX        "Scroll bars", IDC_STATIC, 263, 229, 258, 64
+    SCROLLBAR       IDC_T_SB_HORZ, 270, 244, 186, 12, SBS_HORZ | WS_TABSTOP
+    SCROLLBAR       IDC_T_SB_HORZ_DIS, 270, 262, 186, 12, SBS_HORZ | WS_DISABLED
+    LTEXT           "Size box and size grip:", IDC_STATIC, 270, 278, 120, 10
+    SCROLLBAR       IDC_T_SB_VERT, 464, 242, 12, 46, SBS_VERT | WS_TABSTOP
+    SCROLLBAR       IDC_T_SIZEBOX, 484, 242, 16, 16, SBS_SIZEBOX
+    SCROLLBAR       IDC_T_SIZEGRIP, 484, 264, 16, 16, SBS_SIZEGRIP
+END
+
+/* ------------------------------------------------------------- page 3 */
+
+IDD_PAGE_LISTS DIALOGEX 0, 0, 528, 300
+STYLE DS_SETFONT | DS_3DLOOK | DS_CONTROL | WS_CHILD | WS_CLIPSIBLINGS
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 8, "MS Shell Dlg", 400, 0, 1
+BEGIN
+    GROUPBOX        "List boxes", IDC_STATIC, 7, 7, 168, 140
+    LISTBOX         IDC_L_LISTBOX, 14, 20, 154, 58,
+                    LBS_NOTIFY | LBS_HASSTRINGS | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+    LTEXT           "Extended multi-selection:", IDC_STATIC, 14, 82, 154, 8
+    LISTBOX         IDC_L_LISTBOX_MULTI, 14, 92, 154, 28,
+                    LBS_EXTENDEDSEL | LBS_NOTIFY | LBS_HASSTRINGS | WS_VSCROLL |
+                    WS_BORDER | WS_TABSTOP
+    LISTBOX         IDC_L_LISTBOX_DIS, 14, 124, 154, 18,
+                    LBS_HASSTRINGS | WS_VSCROLL | WS_BORDER | WS_DISABLED
+
+    GROUPBOX        "Tree view", IDC_STATIC, 181, 7, 168, 140
+    CONTROL         "", IDC_L_TREE, "SysTreeView32",
+                    TVS_HASBUTTONS | TVS_HASLINES | TVS_LINESATROOT |
+                    TVS_SHOWSELALWAYS | TVS_TRACKSELECT | WS_CHILD | WS_VISIBLE |
+                    WS_BORDER | WS_TABSTOP, 188, 20, 154, 120
+
+    GROUPBOX        "Tree view with check boxes", IDC_STATIC, 355, 7, 166, 140
+    CONTROL         "", IDC_L_TREE_CHK, "SysTreeView32",
+                    TVS_HASBUTTONS | TVS_HASLINES | TVS_LINESATROOT | TVS_CHECKBOXES |
+                    TVS_SHOWSELALWAYS | WS_CHILD | WS_VISIBLE | WS_BORDER | WS_TABSTOP,
+                    362, 20, 152, 100
+    CONTROL         "Apply the ""Explorer"" theme class", IDC_L_CHK_EXPLORER, "Button",
+                    BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    362, 126, 152, 10
+
+    GROUPBOX        "List view", IDC_STATIC, 7, 151, 340, 142
+    CONTROL         "Icon", IDC_L_RAD_ICON, "Button",
+                    BS_AUTORADIOBUTTON | WS_CHILD | WS_VISIBLE | WS_GROUP | WS_TABSTOP,
+                    14, 164, 34, 10
+    CONTROL         "Small", IDC_L_RAD_SMALL, "Button",
+                    BS_AUTORADIOBUTTON | WS_CHILD | WS_VISIBLE, 50, 164, 38, 10
+    CONTROL         "List", IDC_L_RAD_LIST, "Button",
+                    BS_AUTORADIOBUTTON | WS_CHILD | WS_VISIBLE, 90, 164, 32, 10
+    CONTROL         "Report", IDC_L_RAD_REPORT, "Button",
+                    BS_AUTORADIOBUTTON | WS_CHILD | WS_VISIBLE, 124, 164, 44, 10
+    CONTROL         "Grid lines", IDC_L_CHK_GRID, "Button",
+                    BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_GROUP | WS_TABSTOP,
+                    172, 164, 52, 10
+    CONTROL         "Check boxes", IDC_L_CHK_CHECK, "Button",
+                    BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    226, 164, 60, 10
+    CONTROL         "Full row select", IDC_L_CHK_FULLROW, "Button",
+                    BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    14, 178, 68, 10
+    CONTROL         "Hot tracking", IDC_L_CHK_HOT, "Button",
+                    BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    86, 178, 60, 10
+    CONTROL         "", IDC_L_LISTVIEW, "SysListView32",
+                    LVS_REPORT | LVS_SHAREIMAGELISTS | LVS_SHOWSELALWAYS |
+                    WS_CHILD | WS_VISIBLE | WS_BORDER | WS_TABSTOP,
+                    14, 192, 326, 94
+
+    GROUPBOX        "Header control", IDC_STATIC, 351, 151, 170, 60
+    CONTROL         "", IDC_L_HEADER, "SysHeader32",
+                    HDS_BUTTONS | HDS_HORZ | WS_CHILD | WS_VISIBLE | WS_BORDER,
+                    358, 164, 156, 16
+    CONTROL         "", IDC_L_HEADER_FLAT, "SysHeader32",
+                    HDS_HORZ | HDS_FLAT | WS_CHILD | WS_VISIBLE,
+                    358, 186, 156, 16
+
+    GROUPBOX        "Tab control styles", IDC_STATIC, 351, 215, 170, 78
+    CONTROL         "", IDC_L_TAB_BUTTONS, "SysTabControl32",
+                    TCS_BUTTONS | TCS_FLATBUTTONS | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    358, 228, 156, 26
+    CONTROL         "", IDC_L_TAB_BOTTOM, "SysTabControl32",
+                    TCS_BOTTOM | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    358, 258, 156, 28
+END
+
+/* ------------------------------------------------------------- page 4 */
+
+IDD_PAGE_RANGE DIALOGEX 0, 0, 528, 300
+STYLE DS_SETFONT | DS_3DLOOK | DS_CONTROL | WS_CHILD | WS_CLIPSIBLINGS
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 8, "MS Shell Dlg", 400, 0, 1
+BEGIN
+    GROUPBOX        "Progress bars", IDC_STATIC, 7, 7, 250, 140
+    RTEXT           "Blocks:", IDC_STATIC, 14, 22, 64, 8
+    CONTROL         "", IDC_R_PROG_NORMAL, "msctls_progress32",
+                    WS_CHILD | WS_VISIBLE, 82, 20, 168, 12
+    RTEXT           "PBS_SMOOTH:", IDC_STATIC, 14, 40, 64, 8
+    CONTROL         "", IDC_R_PROG_SMOOTH, "msctls_progress32",
+                    PBS_SMOOTH | WS_CHILD | WS_VISIBLE, 82, 38, 168, 12
+    RTEXT           "PBS_MARQUEE:", IDC_STATIC, 14, 58, 64, 8
+    CONTROL         "", IDC_R_PROG_MARQUEE, "msctls_progress32",
+                    PBS_MARQUEE | WS_CHILD | WS_VISIBLE, 82, 56, 168, 12
+    RTEXT           "Paused:", IDC_STATIC, 14, 76, 64, 8
+    CONTROL         "", IDC_R_PROG_PAUSED, "msctls_progress32",
+                    PBS_SMOOTH | WS_CHILD | WS_VISIBLE, 82, 74, 168, 12
+    RTEXT           "Error:", IDC_STATIC, 14, 94, 64, 8
+    CONTROL         "", IDC_R_PROG_ERROR, "msctls_progress32",
+                    PBS_SMOOTH | WS_CHILD | WS_VISIBLE, 82, 92, 168, 12
+    RTEXT           "PBS_VERTICAL:", IDC_STATIC, 14, 112, 64, 8
+    CONTROL         "", IDC_R_PROG_VERT, "msctls_progress32",
+                    PBS_VERTICAL | WS_CHILD | WS_VISIBLE, 82, 110, 12, 30
+    PUSHBUTTON      "Animate", IDC_R_PROG_ANIM, 102, 112, 50, 14
+    PUSHBUTTON      "Reset", IDC_R_PROG_RESET, 156, 112, 50, 14
+
+    GROUPBOX        "Track bars", IDC_STATIC, 7, 151, 250, 142
+    LTEXT           "TBS_AUTOTICKS:", IDC_STATIC, 14, 164, 90, 8
+    CONTROL         "", IDC_R_TRK_H, "msctls_trackbar32",
+                    TBS_AUTOTICKS | TBS_BOTTOM | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    14, 174, 236, 26
+    LTEXT           "TBS_BOTH:", IDC_STATIC, 14, 202, 90, 8
+    CONTROL         "", IDC_R_TRK_BOTH, "msctls_trackbar32",
+                    TBS_AUTOTICKS | TBS_BOTH | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    14, 212, 236, 26
+    LTEXT           "Selection range / disabled / vertical:", IDC_STATIC,
+                    14, 240, 160, 8
+    CONTROL         "", IDC_R_TRK_SEL, "msctls_trackbar32",
+                    TBS_AUTOTICKS | TBS_ENABLESELRANGE | WS_CHILD | WS_VISIBLE |
+                    WS_TABSTOP, 14, 250, 120, 26
+    CONTROL         "", IDC_R_TRK_DIS, "msctls_trackbar32",
+                    TBS_AUTOTICKS | WS_CHILD | WS_VISIBLE | WS_DISABLED,
+                    138, 250, 80, 26
+    CONTROL         "", IDC_R_TRK_VERT, "msctls_trackbar32",
+                    TBS_VERT | TBS_AUTOTICKS | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    222, 240, 28, 48
+
+    GROUPBOX        "Date and time", IDC_STATIC, 263, 7, 258, 140
+    RTEXT           "Short date:", IDC_STATIC, 264, 22, 66, 8
+    CONTROL         "", IDC_R_DTP_SHORT, "SysDateTimePick32",
+                    DTS_SHORTDATEFORMAT | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    334, 20, 120, 14
+    RTEXT           "Long date:", IDC_STATIC, 264, 40, 66, 8
+    CONTROL         "", IDC_R_DTP_LONG, "SysDateTimePick32",
+                    DTS_LONGDATEFORMAT | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    334, 38, 180, 14
+    RTEXT           "Time + spin:", IDC_STATIC, 264, 58, 66, 8
+    CONTROL         "", IDC_R_DTP_TIME, "SysDateTimePick32",
+                    DTS_TIMEFORMAT | DTS_UPDOWN | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    334, 56, 120, 14
+    RTEXT           "DTS_SHOWNONE:", IDC_STATIC, 264, 76, 66, 8
+    CONTROL         "", IDC_R_DTP_NONE, "SysDateTimePick32",
+                    DTS_SHOWNONE | DTS_SHORTDATEFORMAT | WS_CHILD | WS_VISIBLE |
+                    WS_TABSTOP, 334, 74, 120, 14
+    RTEXT           "Disabled:", IDC_STATIC, 264, 94, 66, 8
+    CONTROL         "", IDC_R_DTP_DIS, "SysDateTimePick32",
+                    DTS_SHORTDATEFORMAT | WS_CHILD | WS_VISIBLE | WS_DISABLED,
+                    334, 92, 120, 14
+    RTEXT           "Up-down:", IDC_STATIC, 264, 112, 66, 8
+    EDITTEXT        IDC_R_UD_EDIT, 334, 110, 68, 14, ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "", IDC_R_UD_SPIN, "msctls_updown32",
+                    UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS |
+                    WS_CHILD | WS_VISIBLE, 402, 110, 12, 14
+    CONTROL         "", IDC_R_UD_HORZ, "msctls_updown32",
+                    UDS_HORZ | UDS_ARROWKEYS | WS_CHILD | WS_VISIBLE,
+                    424, 110, 34, 14
+
+    GROUPBOX        "Month calendar", IDC_STATIC, 263, 151, 258, 142
+    CONTROL         "", IDC_R_MONTHCAL, "SysMonthCal32",
+                    MCS_WEEKNUMBERS | WS_CHILD | WS_VISIBLE | WS_BORDER | WS_TABSTOP,
+                    270, 164, 180, 104
+    LTEXT           "MCS_WEEKNUMBERS. The header gradient, the today circle and the navigation arrows all come from the visual style.",
+                    IDC_STATIC, 270, 272, 244, 18
+END
+
+/* ------------------------------------------------------------- page 5 */
+
+IDD_PAGE_BARS DIALOGEX 0, 0, 528, 300
+STYLE DS_SETFONT | DS_3DLOOK | DS_CONTROL | WS_CHILD | WS_CLIPSIBLINGS
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 8, "MS Shell Dlg", 400, 0, 1
+BEGIN
+    GROUPBOX        "Rebar with toolbar bands", IDC_STATIC, 7, 7, 514, 84
+    GROUPBOX        "Tool bar styles", IDC_STATIC, 7, 95, 514, 128
+    GROUPBOX        "Status bar, tool tips and menus", IDC_STATIC, 7, 229, 514, 64
+    PUSHBUTTON      "Track tool tip", IDC_S_TIP, 14, 270, 66, 14
+    PUSHBUTTON      "Balloon tip", IDC_S_BALLOON, 84, 270, 66, 14
+    PUSHBUTTON      "Popup menu", IDC_S_POPUP, 154, 270, 66, 14
+    LTEXT           "Hover the tool bar buttons for ordinary tool tips. Right-clicking anywhere in the window also opens a popup menu.",
+                    IDC_STATIC, 226, 271, 288, 16
+END
+
+/* ------------------------------------------------------------- page 6 */
+
+IDD_PAGE_DIALOGS DIALOGEX 0, 0, 528, 300
+STYLE DS_SETFONT | DS_3DLOOK | DS_CONTROL | WS_CHILD | WS_CLIPSIBLINGS
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 8, "MS Shell Dlg", 400, 0, 1
+BEGIN
+    GROUPBOX        "Message boxes", IDC_STATIC, 7, 7, 168, 124
+    PUSHBUTTON      "Information", IDC_D_MB_INFO, 14, 22, 74, 14
+    PUSHBUTTON      "Warning", IDC_D_MB_WARN, 92, 22, 74, 14
+    PUSHBUTTON      "Error", IDC_D_MB_ERROR, 14, 40, 74, 14
+    PUSHBUTTON      "Question", IDC_D_MB_QUESTION, 92, 40, 74, 14
+    PUSHBUTTON      "Yes / No / Cancel", IDC_D_MB_YESNOCANCEL, 14, 58, 152, 14
+    PUSHBUTTON      "Retry / Cancel + long text", IDC_D_MB_RETRYCANCEL, 14, 76, 152, 14
+    LTEXT           "Message boxes exercise the dialog frame, the icon metrics and the default push button.", IDC_STATIC, 14, 96, 152, 28
+
+    GROUPBOX        "Common dialogs", IDC_STATIC, 181, 7, 168, 124
+    PUSHBUTTON      "Open...", IDC_D_CD_OPEN, 188, 22, 74, 14
+    PUSHBUTTON      "Save As...", IDC_D_CD_SAVE, 266, 22, 74, 14
+    PUSHBUTTON      "Colour...", IDC_D_CD_COLOR, 188, 40, 74, 14
+    PUSHBUTTON      "Font...", IDC_D_CD_FONT, 266, 40, 74, 14
+    PUSHBUTTON      "Print...", IDC_D_CD_PRINT, 188, 58, 74, 14
+    PUSHBUTTON      "Page Setup...", IDC_D_CD_PAGESETUP, 266, 58, 74, 14
+    PUSHBUTTON      "Browse For Folder...", IDC_D_CD_FOLDER, 188, 76, 152, 14
+    LTEXT           "Common dialogs are drawn by comdlg32 and the shell, so they show the theme outside this process.", IDC_STATIC,
+                    188, 96, 152, 28
+
+    GROUPBOX        "Dialogs and windows", IDC_STATIC, 355, 7, 166, 124
+    PUSHBUTTON      "Modal dialog", IDC_D_DLG_MODAL, 362, 22, 74, 14
+    PUSHBUTTON      "Resizable", IDC_D_DLG_SIZEABLE, 440, 22, 74, 14
+    PUSHBUTTON      "Property sheet", IDC_D_DLG_SHEET, 362, 40, 74, 14
+    PUSHBUTTON      "Wizard", IDC_D_DLG_WIZARD, 440, 40, 74, 14
+    PUSHBUTTON      "Task dialog", IDC_D_DLG_TASK, 362, 58, 74, 14
+    PUSHBUTTON      "Tool window", IDC_D_DLG_TOOLWIN, 440, 58, 74, 14
+    LTEXT           "Task dialogs need comctl32 6.10 (Windows Vista); on XP the button reports that it is unavailable.", IDC_STATIC,
+                    362, 78, 152, 28
+
+    GROUPBOX        "Theme information", IDC_STATIC, 7, 137, 514, 156
+    EDITTEXT        IDC_D_INFO, 14, 150, 500, 122,
+                    ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
+    PUSHBUTTON      "Refresh", IDC_D_REFRESH, 14, 276, 60, 14
+    PUSHBUTTON      "Broadcast WM_THEMECHANGED", IDC_D_THEMECHANGED, 78, 276, 130, 14
+END
+
+/* --------------------------------------------------------- extra dialogs */
+
+IDD_MODAL DIALOGEX 0, 0, 240, 130
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Modal dialog"
+FONT 8, "MS Shell Dlg", 400, 0, 1
+BEGIN
+    LTEXT           "A plain DS_MODALFRAME dialog: caption, frame, static text, an edit box, a combo box and the standard button row.",
+                    IDC_STATIC, 7, 7, 226, 24
+    RTEXT           "Name:", IDC_STATIC, 7, 40, 40, 8
+    EDITTEXT        IDC_M_EDIT, 51, 38, 182, 14, ES_AUTOHSCROLL
+    RTEXT           "Style:", IDC_STATIC, 7, 60, 40, 8
+    COMBOBOX        IDC_M_COMBO, 51, 58, 182, 80,
+                    CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "Remember this choice", IDC_M_CHECK, "Button",
+                    BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    51, 78, 182, 10
+    DEFPUSHBUTTON   "OK", IDOK, 122, 105, 54, 16
+    PUSHBUTTON      "Cancel", IDCANCEL, 180, 105, 54, 16
+END
+
+IDD_SIZEABLE DIALOGEX 0, 0, 260, 170
+STYLE DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME |
+      WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_CLIPCHILDREN
+CAPTION "Resizable dialog with a size grip"
+FONT 8, "MS Shell Dlg", 400, 0, 1
+BEGIN
+    CONTROL         "", IDC_M_LIST, "SysListView32",
+                    LVS_REPORT | LVS_SHOWSELALWAYS | WS_CHILD | WS_VISIBLE |
+                    WS_BORDER | WS_TABSTOP, 7, 7, 246, 132
+    DEFPUSHBUTTON   "Close", IDOK, 199, 146, 54, 16
+    SCROLLBAR       IDC_M_GRIP, 246, 156, 14, 14, SBS_SIZEGRIP
+END
+
+IDD_SHEET_1 DIALOGEX 0, 0, 227, 150
+STYLE DS_SETFONT | DS_3DLOOK | DS_CONTROL | WS_CHILD | WS_DISABLED
+CAPTION "General"
+FONT 8, "MS Shell Dlg", 400, 0, 1
+BEGIN
+    GROUPBOX        "Property sheet page", IDC_STATIC, 7, 7, 213, 60
+    LTEXT           "Sheet pages sit on the tab body, so they show the ETDT_ENABLETAB background texture.", IDC_STATIC, 14, 20, 199, 20
+    EDITTEXT        IDC_P_EDIT, 14, 44, 199, 14, ES_AUTOHSCROLL
+    CONTROL         "", IDC_P_TRACK, "msctls_trackbar32",
+                    TBS_AUTOTICKS | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    7, 75, 213, 28
+    CONTROL         "Enable the Apply button", IDC_M_CHECK, "Button",
+                    BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                    7, 110, 213, 10
+END
+
+IDD_SHEET_2 DIALOGEX 0, 0, 227, 150
+STYLE DS_SETFONT | DS_3DLOOK | DS_CONTROL | WS_CHILD | WS_DISABLED
+CAPTION "Contents"
+FONT 8, "MS Shell Dlg", 400, 0, 1
+BEGIN
+    CONTROL         "", IDC_P_TREE, "SysTreeView32",
+                    TVS_HASBUTTONS | TVS_HASLINES | TVS_LINESATROOT |
+                    WS_CHILD | WS_VISIBLE | WS_BORDER | WS_TABSTOP,
+                    7, 7, 213, 136
+END
+
+IDD_SHEET_3 DIALOGEX 0, 0, 227, 150
+STYLE DS_SETFONT | DS_3DLOOK | DS_CONTROL | WS_CHILD | WS_DISABLED
+CAPTION "Disabled"
+FONT 8, "MS Shell Dlg", 400, 0, 1
+BEGIN
+    LTEXT           "Everything on this page starts out disabled.", IDC_STATIC,
+                    7, 7, 213, 10
+    CONTROL         "Disabled check box", IDC_STATIC, "Button",
+                    BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_DISABLED,
+                    7, 24, 213, 10
+    CONTROL         "Disabled radio button", IDC_STATIC, "Button",
+                    BS_AUTORADIOBUTTON | WS_CHILD | WS_VISIBLE | WS_DISABLED,
+                    7, 38, 213, 10
+    EDITTEXT        IDC_STATIC, 7, 54, 213, 14, ES_AUTOHSCROLL | WS_DISABLED
+    COMBOBOX        IDC_STATIC, 7, 74, 213, 80,
+                    CBS_DROPDOWNLIST | WS_VSCROLL | WS_DISABLED
+    CONTROL         "Disabled push button", IDC_STATIC, "Button",
+                    BS_PUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_DISABLED,
+                    7, 94, 100, 14
+END
+
+IDD_WIZ_1 DIALOGEX 0, 0, 227, 150
+STYLE DS_SETFONT | DS_3DLOOK | DS_CONTROL | WS_CHILD | WS_DISABLED
+CAPTION "Welcome"
+FONT 8, "MS Shell Dlg", 400, 0, 1
+BEGIN
+    LTEXT           "This wizard demonstrates the PSH_WIZARD frame: the page body, the separator line above the buttons and the Back / Next / Cancel row.", IDC_STATIC, 7, 7, 213, 32
+    EDITTEXT        IDC_W_EDIT, 7, 46, 213, 14, ES_AUTOHSCROLL
+END
+
+IDD_WIZ_2 DIALOGEX 0, 0, 227, 150
+STYLE DS_SETFONT | DS_3DLOOK | DS_CONTROL | WS_CHILD | WS_DISABLED
+CAPTION "Working"
+FONT 8, "MS Shell Dlg", 400, 0, 1
+BEGIN
+    LTEXT           "A marquee progress bar keeps running while the page is live.",
+                    IDC_STATIC, 7, 7, 213, 20
+    CONTROL         "", IDC_W_PROGRESS, "msctls_progress32",
+                    PBS_MARQUEE | WS_CHILD | WS_VISIBLE, 7, 32, 213, 14
+END
+
+IDD_WIZ_3 DIALOGEX 0, 0, 227, 150
+STYLE DS_SETFONT | DS_3DLOOK | DS_CONTROL | WS_CHILD | WS_DISABLED
+CAPTION "Finished"
+FONT 8, "MS Shell Dlg", 400, 0, 1
+BEGIN
+    LTEXT           "The last page turns Next into Finish.", IDC_STATIC,
+                    7, 7, 213, 20
+    CONTROL         "<a>A SysLink on the final page</a>", IDC_W_LINK, "SysLink",
+                    WS_CHILD | WS_VISIBLE | WS_TABSTOP, 7, 32, 213, 12
+END
+
+IDD_ABOUT DIALOGEX 0, 0, 240, 96
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About"
+FONT 8, "MS Shell Dlg", 400, 0, 1
+BEGIN
+    LTEXT           "Win32 Control Gallery", IDC_STATIC, 7, 7, 226, 10
+    LTEXT           "A comctl32 version 6 control gallery for checking how a .msstyles renders every standard control. Builds and runs unchanged on Windows XP and Windows 10.", IDC_STATIC,
+                    7, 21, 226, 32
+    CONTROL         "<a id=""themes"">Open the Themes folder</a>", IDC_A_LINK,
+                    "SysLink", WS_CHILD | WS_VISIBLE | WS_TABSTOP, 7, 57, 226, 12
+    DEFPUSHBUTTON   "OK", IDOK, 179, 73, 54, 16
+END
